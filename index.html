@@ -130,6 +130,46 @@
   .js .rv { opacity: 0; transform: translateY(18px); transition: opacity .9s ease, transform .9s ease; }
   .js .rv.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .js .rv { opacity: 1; transform: none; transition: none; } }
+.hero{background:var(--bg)}
+.hero .foto{position:absolute;inset:0;display:block}
+.hero .foto img{width:100%;height:100%;object-fit:cover;object-position:20% 50%;display:block}
+.hero .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,18,20,.85) 0%,rgba(17,18,20,.66) 34%,rgba(17,18,20,0) 62%),linear-gradient(0deg,var(--bg) 0,transparent 14%),linear-gradient(180deg,rgba(17,18,20,.6) 0,transparent 16%)}
+@media (min-width:600px){
+ .hero .n27{display:none}
+ .hero h1{font-size:clamp(3rem,min(7.3vw,12vh),6.8rem)}
+}
+@media (min-width:900px) and (max-height:820px){
+ .hero{padding:5.5rem 0 2.5rem}
+ .hero .kicker{margin-bottom:1rem}
+ .hero .wrap>p:not(.kicker):not(.demo-note){margin-bottom:1.5rem}
+}
+@media (min-width:600px) and (max-width:899px) and (min-height:600px){
+ .hero{align-items:flex-start;padding:63vw 0 2.5rem}
+ .hero .foto{bottom:auto}
+ .hero .foto img{height:auto}
+ .hero .foto::after{background:linear-gradient(180deg,rgba(17,18,20,.6) 0,transparent 24%),linear-gradient(180deg,transparent 56%,rgba(17,18,20,.85) 88%,var(--bg) 99%)}
+ .hero .kicker{display:none}
+ .hero h1{font-size:9vw;max-width:none}
+ .hero .n27{display:block;font-size:28vw;right:1.5rem;bottom:5.5rem}
+}
+@media (max-width:599px){
+ /* svh resta fisso quando la barra del browser compare o scompare: niente salti durante lo scorrimento */
+ .hero{--x:clamp(0px,(100svh - 100vw - 290px)*.2,14px);--w:clamp(82vw,100vw - (655px - 100svh)*1.2,100vw);--su:calc(60px - .173*var(--w) + var(--x));
+  align-items:flex-start;padding:calc(.895*var(--w) + var(--su) + var(--x)) 0 5rem}
+ .hero .foto{bottom:auto}
+ .hero .foto img{width:var(--w);height:auto;margin:var(--su) auto 0;--f:calc((100vw - var(--w))*1.5);-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--f),#000 calc(100% - var(--f)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--f),#000 calc(100% - var(--f)),transparent)}
+ .hero .foto::after{background:linear-gradient(180deg,rgba(17,18,20,.88) 0,rgba(17,18,20,.68) 9%,transparent 18%),linear-gradient(180deg,transparent 41%,rgba(17,18,20,.7) 48.5%,rgba(17,18,20,.9) 56%,var(--bg) 97%)}
+ .hero .kicker{display:none}
+ .hero h1{font-size:clamp(9.2vw,100svh - 770px,12.5vw);max-width:none;margin-bottom:calc(.5rem + var(--x)*.8)}
+ .hero .wrap>p:not(.kicker):not(.demo-note){font-size:clamp(1rem,100svh - 790px,1.12rem);line-height:1.45;margin-bottom:calc(.75rem + var(--x))}
+ .hero .acts{flex-wrap:nowrap}
+ .hero .acts .btn{padding:0 .5rem;flex:1;font-size:.95rem;white-space:nowrap;min-height:2.75rem}
+ .hero .n27{font-size:38vw;right:1rem;bottom:-1.5rem}
+}
+@media (min-width:600px) and (max-height:500px){
+ .hero .wrap>p:not(.kicker){max-width:19rem}
+ .hero .foto::after{background:linear-gradient(90deg,rgba(17,18,20,.88) 0%,rgba(17,18,20,.8) 42%,rgba(17,18,20,0) 66%),linear-gradient(180deg,rgba(17,18,20,.7) 0,transparent 24%)}
+}
 </style>
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -156,6 +196,7 @@
 
 <main>
   <section class="hero" id="home">
+    <picture class="foto"><source media="(max-width:599px)" srcset="immagini/apertura-verticale.jpg"><img src="immagini/apertura-orizzontale.jpg" alt="Tavola apparecchiata a lume di candela"></picture>
     <div class="n27" aria-hidden="true">27</div>
     <div class="wrap">
       <p class="kicker">ATELIER 27</p>
@@ -288,7 +329,7 @@
     <ul aria-label="Navigazione secondaria">
       <li><a href="#filosofia">Filosofia</a></li><li><a href="#menu">Menu</a></li><li><a href="#prenota">Prenota</a></li><li><a href="#contatti">Contatti</a></li>
     </ul>
-    <p>© 2026 ATELIER 27. Concept realizzato da DYMSTUDIO. CONCEPT DIMOSTRATIVO: ATELIER 27 È UN PROGETTO FITTIZIO. NOME, ATTIVITÀ, MENU, PREZZI, INDIRIZZO E CONTATTI SONO PURAMENTE DIMOSTRATIVI.</p>
+    <p>© 2026 ATELIER 27. Concept realizzato da DYMSTUDIO. CONCEPT DIMOSTRATIVO: ATELIER 27 È UN PROGETTO FITTIZIO. NOME, ATTIVITÀ, MENU, PREZZI, INDIRIZZO E CONTATTI SONO PURAMENTE DIMOSTRATIVI.<br>Immagini dimostrative, alcune realizzate con l’intelligenza artificiale.</p>
   </div>
 </footer>
 
