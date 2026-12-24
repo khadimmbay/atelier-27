@@ -42,22 +42,24 @@
   header { position: sticky; top: 0; z-index: 30; height: 4.5rem; margin-bottom: -4.5rem; transition: background .35s, border-color .35s; border-bottom: 1px solid transparent; }
   header.solid { background: rgba(17,18,20,.95); backdrop-filter: blur(8px); border-bottom-color: var(--line); }
   .bar { display: flex; align-items: center; justify-content: space-between; height: 4.5rem; }
-  .logo { font-family: var(--serif); font-size: 1.45rem; letter-spacing: .16em; text-decoration: none; }
+  .logo { font-family: var(--serif); font-size: 1.45rem; letter-spacing: .16em; text-decoration: none; white-space: nowrap; }
   .logo b { color: var(--champagne); font-weight: 500; }
   nav ul { display: none; list-style: none; margin: 0; padding: 0; gap: 2rem; }
   nav a { text-decoration: none; font-size: .95rem; }
   nav a:hover { color: var(--champagne); }
   .right { display: flex; gap: .6rem; align-items: center; }
-  .right .btn { min-height: 2.5rem; padding: 0 1rem; font-size: .88rem; }
+  .right .btn { min-height: 2.5rem; padding: 0 1rem; font-size: .88rem; white-space: nowrap; }
   .menu-btn { background: none; border: 1px solid #55585c; color: var(--ivory); width: 2.6rem; height: 2.6rem; font-size: 1.1rem; cursor: pointer; }
   nav.open ul { display: flex; flex-direction: column; position: absolute; left: 0; right: 0; top: 4.5rem; background: var(--bg); padding: 1.25rem 1.5rem 1.75rem; gap: 1.1rem; border-bottom: 1px solid var(--line); }
   @media (min-width: 900px) { nav ul { display: flex; } .menu-btn { display: none; } }
+  @media (max-width: 479px) { .bar .logo { font-size: 1.2rem; letter-spacing: .12em; } .right .btn span { display: none; } }
+  @media (max-width: 359px) { .bar .logo { font-size: 1.05rem; } }
 
   /* Hero */
   .hero { min-height: 100svh; padding: 8rem 0 4rem; display: flex; align-items: center; position: relative; overflow: hidden;
     background: radial-gradient(ellipse 60% 55% at 78% 40%, rgba(215,194,154,.16), transparent 70%), radial-gradient(ellipse 50% 50% at 10% 100%, rgba(168,128,90,.12), transparent 70%), var(--bg); }
   .hero .n27 { position: absolute; right: -1rem; bottom: -3rem; font-family: var(--serif); font-size: clamp(14rem, 50vw, 34rem); line-height: .8; color: transparent; -webkit-text-stroke: 1px #3a3d41; pointer-events: none; user-select: none; }
-  .hero .wrap { position: relative; }
+  .hero .wrap { position: relative; width: 100%; }
   .kicker { font-family: var(--serif); letter-spacing: .3em; font-size: .95rem; color: var(--champagne); margin: 0 0 1.5rem; }
   .hero h1 { font-size: clamp(3.1rem, 12.5vw, 8rem); text-transform: uppercase; max-width: 11ch; margin-bottom: 1.5rem; }
   .hero p { font-size: 1.12rem; max-width: 30rem; margin-bottom: 2rem; }
@@ -68,9 +70,9 @@
 
   /* Filosofia */
   .filo .wrap { display: grid; gap: 2.5rem; }
-  .filo h2 { margin-bottom: 1.5rem; }
+  .filo h2 { margin: 0; }
   .filo .ph { min-height: 22rem; }
-  @media (min-width: 900px) { .filo .wrap { grid-template-columns: 6fr 5fr; gap: 5rem; align-items: center; } .filo .ph { min-height: 34rem; } }
+  @media (min-width: 900px) { .filo .wrap { grid-template-columns: 6fr 5fr; gap: 5rem; align-items: start; } .filo .ph { min-height: 34rem; } }
 
   /* Menu a schede */
   .menu { background: var(--panel); }
@@ -86,19 +88,19 @@
 
   /* Esperienza */
   .exp .grid3 { display: grid; gap: 2rem; margin-top: 3rem; }
-  .exp h3 { font-size: 1.6rem; margin: 1rem 0 .4rem; }
+  .exp h3 { font-size: 1.6rem; margin: 0 0 .6rem; } .exp .grid3 > div { border-top: 1px solid var(--bronze); padding-top: 1.5rem; }
   .exp .ph { min-height: 15rem; }
   @media (min-width: 800px) { .exp .grid3 { grid-template-columns: repeat(3, 1fr); } }
 
   /* Gallery */
   .gal { background: var(--panel); }
   .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; margin-top: 2.5rem; }
-  .grid .ph { min-height: 0; aspect-ratio: 1; }
+  .grid .ph { min-height: 0; min-width: 0; width: 100%; aspect-ratio: 1; }
   .grid .tall { aspect-ratio: 4 / 5; } .grid .wide { grid-column: span 2; aspect-ratio: 16 / 9; }
   @media (min-width: 900px) { .grid { grid-template-columns: repeat(4, 1fr); gap: .8rem; } .grid .wide { grid-column: span 2; } }
 
   /* Prenotazioni */
-  .book .wrap { display: grid; gap: 3rem; }
+  .book { border-top: 1px solid var(--line); } .book .wrap { display: grid; gap: 3rem; }
   form { display: grid; gap: 1rem; max-width: 34rem; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
   label { display: grid; gap: .35rem; font-size: .9rem; color: var(--muted); }
@@ -142,12 +144,11 @@
         <li><a href="#home">Home</a></li>
         <li><a href="#filosofia">Filosofia</a></li>
         <li><a href="#menu">Menu</a></li>
-        <li><a href="#gallery">Gallery</a></li>
         <li><a href="#contatti">Contatti</a></li>
       </ul>
     </nav>
     <div class="right">
-      <a class="btn" href="#prenota">Prenota un tavolo</a>
+      <a class="btn" href="#prenota" aria-label="Prenota un tavolo">Prenota<span>&nbsp;un tavolo</span></a>
       <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Apri il menu">☰</button>
     </div>
   </div>
@@ -161,19 +162,18 @@
       <h1>La cucina italiana, senza tempo.</h1>
       <p>Tradizione, ricerca e ingredienti selezionati. Un’esperienza gastronomica in cui ogni dettaglio trova il suo equilibrio.</p>
       <div class="acts"><a class="btn" href="#menu">Scopri il menu</a><a class="btn ghost" href="#prenota">Prenota un tavolo</a></div>
-      <p class="demo-note">Fotografia principale da inserire. Concept dimostrativo, ristorante fittizio.</p>
+      <p class="demo-note">Concept dimostrativo, ristorante fittizio.</p>
     </div>
   </section>
 
   <section class="filo" id="filosofia">
     <div class="wrap">
+      <h2 class="rv">Oltre il piatto.</h2>
       <div class="rv">
-        <h2>Oltre il piatto.</h2>
         <p>Crediamo in una cucina che parte dall’ingrediente: pochi produttori scelti, stagionalità rispettata, tecniche contemporanee al servizio della memoria italiana.</p>
         <p>Ogni piatto è pensato per essere riconoscibile e sorprendente insieme, con la stessa cura per il dettaglio che mettiamo nel servizio e nella sala.</p>
         <p class="demo-note">Testo dimostrativo: filosofia e racconto sono inventati.</p>
       </div>
-      <div class="ph rv" role="img" aria-label="Spazio per fotografia della cucina o dello chef">Foto della cucina da inserire</div>
     </div>
   </section>
 
@@ -222,26 +222,11 @@
     <div class="wrap">
       <h2 class="rv">L’esperienza</h2>
       <div class="grid3">
-        <div class="rv"><div class="ph" role="img" aria-label="Spazio per fotografia della sala">Foto della sala</div><h3>La sala</h3><p>Luce calda, materiali naturali e tavoli distanziati per una cena tranquilla.</p></div>
-        <div class="rv"><div class="ph" role="img" aria-label="Spazio per fotografia della cantina">Foto della cantina</div><h3>La cantina</h3><p>Una selezione di etichette italiane, abbinate con attenzione ad ogni portata.</p></div>
-        <div class="rv"><div class="ph" role="img" aria-label="Spazio per fotografia della cucina a vista">Foto della cucina</div><h3>La cucina a vista</h3><p>Il lavoro della brigata davanti ai tuoi occhi, senza mai disturbare la serata.</p></div>
+        <div class="rv"><h3>La sala</h3><p>Luce calda, materiali naturali e tavoli distanziati per una cena tranquilla.</p></div>
+        <div class="rv"><h3>La cantina</h3><p>Una selezione di etichette italiane, abbinate con attenzione ad ogni portata.</p></div>
+        <div class="rv"><h3>La cucina a vista</h3><p>Il lavoro della brigata davanti ai tuoi occhi, senza mai disturbare la serata.</p></div>
       </div>
       <p class="demo-note">Descrizioni dimostrative di un locale fittizio.</p>
-    </div>
-  </section>
-
-  <section class="gal" id="gallery">
-    <div class="wrap">
-      <h2 class="rv">Gallery</h2>
-      <!-- Per usare le tue foto: sostituisci ogni <div class="ph ..."> con <img src="foto.jpg" alt="Descrizione"> -->
-      <div class="grid">
-        <div class="ph wide" role="img" aria-label="Spazio per fotografia di un piatto">Piatto contemporaneo</div>
-        <div class="ph tall" role="img" aria-label="Spazio per fotografia di pasta fresca">Pasta fresca</div>
-        <div class="ph tall" role="img" aria-label="Spazio per fotografia di ingredienti">Ingredienti</div>
-        <div class="ph" role="img" aria-label="Spazio per fotografia dello chef">Lo chef</div>
-        <div class="ph" role="img" aria-label="Spazio per fotografia della sala">Sala</div>
-        <div class="ph wide" role="img" aria-label="Spazio per fotografia di un dettaglio">Dettagli della sala</div>
-      </div>
     </div>
   </section>
 
@@ -301,7 +286,7 @@
   <div class="wrap">
     <div><a class="logo" href="#home">ATELIER <b>27</b></a><p style="margin-top:.6rem">Via dell’Esempio 27, Città Immaginaria<br>info@atelier27.example</p></div>
     <ul aria-label="Navigazione secondaria">
-      <li><a href="#filosofia">Filosofia</a></li><li><a href="#menu">Menu</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#prenota">Prenota</a></li><li><a href="#contatti">Contatti</a></li>
+      <li><a href="#filosofia">Filosofia</a></li><li><a href="#menu">Menu</a></li><li><a href="#prenota">Prenota</a></li><li><a href="#contatti">Contatti</a></li>
     </ul>
     <p>© 2026 ATELIER 27. Concept realizzato da DYMSTUDIO. CONCEPT DIMOSTRATIVO: ATELIER 27 È UN PROGETTO FITTIZIO. NOME, ATTIVITÀ, MENU, PREZZI, INDIRIZZO E CONTATTI SONO PURAMENTE DIMOSTRATIVI.</p>
   </div>
