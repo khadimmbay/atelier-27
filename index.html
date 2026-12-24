@@ -65,14 +65,14 @@
   .hero p { font-size: 1.12rem; max-width: 30rem; margin-bottom: 2rem; }
   .acts { display: flex; flex-wrap: wrap; gap: .8rem; }
 
-  /* Segnaposto foto */
-  .ph { background: linear-gradient(155deg, #25282c, #17191c 70%); border: 1px solid var(--line); display: flex; align-items: flex-end; padding: 1rem; color: var(--muted); font-size: .82rem; min-height: 14rem; }
+  /* Fotografie */
+  .filo img, .exp img, .grid img { display: block; width: 100%; height: auto; object-fit: cover; }
 
   /* Filosofia */
   .filo .wrap { display: grid; gap: 2.5rem; }
-  .filo h2 { margin: 0; }
-  .filo .ph { min-height: 22rem; }
-  @media (min-width: 900px) { .filo .wrap { grid-template-columns: 6fr 5fr; gap: 5rem; align-items: start; } .filo .ph { min-height: 34rem; } }
+  .filo h2 { margin-bottom: 1.5rem; }
+  @media (min-width: 700px) { .filo .wrap { grid-template-columns: 1fr 1fr; align-items: center; } }
+  @media (min-width: 900px) { .filo .wrap { grid-template-columns: 6fr 5fr; gap: 5rem; } }
 
   /* Menu a schede */
   .menu { background: var(--panel); }
@@ -88,19 +88,19 @@
 
   /* Esperienza */
   .exp .grid3 { display: grid; gap: 2rem; margin-top: 3rem; }
-  .exp h3 { font-size: 1.6rem; margin: 0 0 .6rem; } .exp .grid3 > div { border-top: 1px solid var(--bronze); padding-top: 1.5rem; }
-  .exp .ph { min-height: 15rem; }
+  .exp h3 { font-size: 1.6rem; margin: 1.2rem 0 .5rem; }
   @media (min-width: 800px) { .exp .grid3 { grid-template-columns: repeat(3, 1fr); } }
 
   /* Gallery */
   .gal { background: var(--panel); }
   .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; margin-top: 2.5rem; }
-  .grid .ph { min-height: 0; min-width: 0; width: 100%; aspect-ratio: 1; }
+  .grid div { position: relative; aspect-ratio: 1; }
   .grid .tall { aspect-ratio: 4 / 5; } .grid .wide { grid-column: span 2; aspect-ratio: 16 / 9; }
-  @media (min-width: 900px) { .grid { grid-template-columns: repeat(4, 1fr); gap: .8rem; } .grid .wide { grid-column: span 2; } }
+  .grid img { position: absolute; inset: 0; height: 100%; }
+  @media (min-width: 900px) { .grid { grid-template-columns: repeat(4, 1fr); gap: .8rem; } .grid .wide { aspect-ratio: auto; } }
 
   /* Prenotazioni */
-  .book { border-top: 1px solid var(--line); } .book .wrap { display: grid; gap: 3rem; }
+  .book .wrap { display: grid; gap: 3rem; }
   form { display: grid; gap: 1rem; max-width: 34rem; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
   label { display: grid; gap: .35rem; font-size: .9rem; color: var(--muted); }
@@ -184,6 +184,7 @@
         <li><a href="#home">Home</a></li>
         <li><a href="#filosofia">Filosofia</a></li>
         <li><a href="#menu">Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
         <li><a href="#contatti">Contatti</a></li>
       </ul>
     </nav>
@@ -209,12 +210,13 @@
 
   <section class="filo" id="filosofia">
     <div class="wrap">
-      <h2 class="rv">Oltre il piatto.</h2>
       <div class="rv">
+        <h2>Oltre il piatto.</h2>
         <p>Crediamo in una cucina che parte dall’ingrediente: pochi produttori scelti, stagionalità rispettata, tecniche contemporanee al servizio della memoria italiana.</p>
         <p>Ogni piatto è pensato per essere riconoscibile e sorprendente insieme, con la stessa cura per il dettaglio che mettiamo nel servizio e nella sala.</p>
         <p class="demo-note">Testo dimostrativo: filosofia e racconto sono inventati.</p>
       </div>
+      <img class="rv" src="immagini/oltre-il-piatto.jpg" width="1200" height="1500" loading="lazy" alt="Mani di un cuoco che completano un piatto con la salsa">
     </div>
   </section>
 
@@ -263,11 +265,25 @@
     <div class="wrap">
       <h2 class="rv">L’esperienza</h2>
       <div class="grid3">
-        <div class="rv"><h3>La sala</h3><p>Luce calda, materiali naturali e tavoli distanziati per una cena tranquilla.</p></div>
-        <div class="rv"><h3>La cantina</h3><p>Una selezione di etichette italiane, abbinate con attenzione ad ogni portata.</p></div>
-        <div class="rv"><h3>La cucina a vista</h3><p>Il lavoro della brigata davanti ai tuoi occhi, senza mai disturbare la serata.</p></div>
+        <div class="rv"><img src="immagini/sala.jpg" width="1200" height="800" loading="lazy" alt="Sala di ristorante con tavoli distanziati, luci calde e sedie verdi"><h3>La sala</h3><p>Luce calda, materiali naturali e tavoli distanziati per una cena tranquilla.</p></div>
+        <div class="rv"><img src="immagini/cantina.jpg" width="1200" height="800" loading="lazy" alt="Cantina con bottiglie di vino su scaffali in legno"><h3>La cantina</h3><p>Una selezione di etichette italiane, abbinate con attenzione ad ogni portata.</p></div>
+        <div class="rv"><img src="immagini/cucina-a-vista.jpg" width="1200" height="800" loading="lazy" alt="Cuochi di spalle al lavoro davanti a una fiamma alta"><h3>La cucina a vista</h3><p>Il lavoro della brigata davanti ai tuoi occhi, senza mai disturbare la serata.</p></div>
       </div>
       <p class="demo-note">Descrizioni dimostrative di un locale fittizio.</p>
+    </div>
+  </section>
+
+  <section class="gal" id="gallery">
+    <div class="wrap">
+      <h2 class="rv">Gallery</h2>
+      <div class="grid">
+        <div class="wide"><img src="immagini/gallery-piatto.jpg" width="1440" height="810" loading="lazy" alt="Piatto di pesce con verdure e salsa"></div>
+        <div class="tall"><img src="immagini/gallery-pasta-fresca.jpg" width="800" height="1000" loading="lazy" alt="Pasta fresca su un tagliere infarinato"></div>
+        <div class="tall"><img src="immagini/gallery-ingredienti.jpg" width="800" height="1000" loading="lazy" alt="Limone, aglio, erbe aromatiche e pomodorino su fondo nero"></div>
+        <div><img src="immagini/gallery-chef.jpg" width="800" height="800" loading="lazy" alt="Cuoco di spalle in cucina sotto lampade color rame"></div>
+        <div><img src="immagini/gallery-sala.jpg" width="800" height="800" loading="lazy" alt="Tavolo apparecchiato con sedie in velluto verde e tende bordeaux"></div>
+        <div class="wide"><img src="immagini/gallery-dettagli.jpg" width="941" height="529" loading="lazy" alt="Dettaglio della tavola apparecchiata a lume di candela"></div>
+      </div>
     </div>
   </section>
 
@@ -327,7 +343,7 @@
   <div class="wrap">
     <div><a class="logo" href="#home">ATELIER <b>27</b></a><p style="margin-top:.6rem">Via dell’Esempio 27, Città Immaginaria<br>info@atelier27.example</p></div>
     <ul aria-label="Navigazione secondaria">
-      <li><a href="#filosofia">Filosofia</a></li><li><a href="#menu">Menu</a></li><li><a href="#prenota">Prenota</a></li><li><a href="#contatti">Contatti</a></li>
+      <li><a href="#filosofia">Filosofia</a></li><li><a href="#menu">Menu</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#prenota">Prenota</a></li><li><a href="#contatti">Contatti</a></li>
     </ul>
     <p>© 2026 ATELIER 27. Concept realizzato da DYMSTUDIO. CONCEPT DIMOSTRATIVO: ATELIER 27 È UN PROGETTO FITTIZIO. NOME, ATTIVITÀ, MENU, PREZZI, INDIRIZZO E CONTATTI SONO PURAMENTE DIMOSTRATIVI.<br>Immagini dimostrative, alcune realizzate con l’intelligenza artificiale.</p>
   </div>
